@@ -1,0 +1,5 @@
+{
+  "name": "COSMIC Control Center",
+  "description": "Interactive web edition of the COSMIC desktop Control Center panel applet for Wi-Fi, Bluetooth, VPN, power profiles, DNS, volume, brightness, and free-placement tile layout customization.",
+  "requestFramePermissions": []
+}

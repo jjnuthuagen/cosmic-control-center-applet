@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cosmic-accent: #f5a600;
+    --cosmic-on-accent: #111113;
+    --cosmic-accent-soft: rgba(245, 166, 0, 0.28);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+/* Subtle diagonal glass-proof stripes in the lower-right corner of the desktop wallpaper,
+   faithfully reproducing the translucent frosted-glass test backdrop from COSMIC docs/media */
+.cosmic-wallpaper-dark {
+  background:
+    linear-gradient(155deg, #27324b 0%, #3d3556 42%, #68466d 82%, #7d4e72 100%);
+}
+
+.cosmic-wallpaper-light {
+  background:
+    linear-gradient(155deg, #5c6382 0%, #6f5e84 44%, #8d688b 82%, #9d7491 100%);
+}
+
+.cosmic-wallpaper-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 20px,
+    rgba(255, 255, 255, 0.32) 20px,
+    rgba(255, 255, 255, 0.32) 28px,
+    transparent 28px,
+    transparent 34px,
+    rgba(245, 198, 66, 0.35) 34px,
+    rgba(245, 198, 66, 0.35) 40px
+  );
+  mask-image: linear-gradient(135deg, transparent 58%, rgba(0, 0, 0, 0.9) 88%);
+  -webkit-mask-image: linear-gradient(135deg, transparent 58%, rgba(0, 0, 0, 0.9) 88%);
+}
+
+/* Custom COSMIC slider styling */
+input[type='range'].cosmic-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type='range'].cosmic-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--cosmic-accent);
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease;
+}
+
+input[type='range'].cosmic-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+input[type='range'].cosmic-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: var(--cosmic-accent);
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Clean custom scrollbars for popup & settings window */
+.cosmic-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(160, 160, 172, 0.35);
+  border-radius: 9999px;
+}
+
+.cosmic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 160, 172, 0.55);
+}
